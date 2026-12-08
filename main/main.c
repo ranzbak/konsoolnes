@@ -57,7 +57,7 @@ int app_main(void) {
         .display =
             {
                 .requested_color_format = BSP_DISPLAY_COLOR_FORMAT_16_565RGB,
-                .num_fbs                = 1,
+                .num_fbs                = 2, // the PPA draws into one while the other is on screen
             },
     };
     ESP_ERROR_CHECK(bsp_device_initialize(&bsp_configuration));

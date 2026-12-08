@@ -53,8 +53,8 @@
 #define NES_CLOCK_DIVIDER   12
 // #define  NES_MASTER_CLOCK     21477272.727272727272
 #define NES_MASTER_CLOCK    (236250000 / 11)
-#define NES_SCANLINE_CYCLES (1364.0 / NES_CLOCK_DIVIDER)
-#define NES_FIQ_PERIOD      (NES_MASTER_CLOCK / NES_CLOCK_DIVIDER / NES_REFRESH_RATE)
+#define NES_SCANLINE_CYCLES (nes_scanline_cycles)
+#define NES_FIQ_PERIOD      (nes_cpu_clock / NES_REFRESH_RATE)
 
 #define NES_RAMSIZE 0x800
 
@@ -62,13 +62,21 @@
 
 static nes_t nes;
 
-int         nes_refresh_rate = 60;
-static bool nes_pal          = false;
+int           nes_refresh_rate    = 60;
+int           nes_total_scanlines = 262;
+static float  nes_scanline_cycles = 1364.0 / NES_CLOCK_DIVIDER;
+static double nes_cpu_clock       = NES_MASTER_CLOCK / NES_CLOCK_DIVIDER;
+static bool   nes_pal             = false;
 
 void nes_setregion(bool pal) {
     nes_pal          = pal;
     nes_refresh_rate = pal ? 50 : 60;
-    apu_setregion(pal ? APU_BASEFREQ_PAL : APU_BASEFREQ, nes_refresh_rate);
+    /* PAL: master clock 26.6017 MHz, CPU at 1/16 and PPU at 1/5 of it,
+       341 PPU dots a line: 341 * 5 / 16 = 106.5625 CPU cycles a scanline */
+    nes_total_scanlines = pal ? 312 : 262;
+    nes_scanline_cycles = pal ? (341.0 * 5 / 16) : (1364.0 / NES_CLOCK_DIVIDER);
+    nes_cpu_clock       = pal ? APU_BASEFREQ_PAL : NES_MASTER_CLOCK / NES_CLOCK_DIVIDER;
+    apu_setregion(nes_cpu_clock, nes_refresh_rate);
     gui_setrefresh(nes_refresh_rate);
     osd_settimerfreq(nes_refresh_rate);
     log_printf("Region: %s, %d Hz\n", pal ? "PAL" : "NTSC", nes_refresh_rate);
@@ -324,7 +332,7 @@ static void nes_renderframe(bool draw_flag) {
     mapintf_t* mapintf   = nes.mmc->intf;
     int        in_vblank = 0;
 
-    while (262 != nes.scanline) {
+    while (NES_TOTAL_SCANLINES != nes.scanline) {
         //      ppu_scanline(nes.vidbuf, nes.scanline, draw_flag);
         ppu_scanline(vid_getbuffer(), nes.scanline, draw_flag);
 

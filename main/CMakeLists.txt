@@ -100,6 +100,7 @@ idf_component_register(
 		nvs_flash
 		esp_timer
 		badge_hid
+		esp_mm
         esp_driver_ppa
         esp_partition
 	INCLUDE_DIRS

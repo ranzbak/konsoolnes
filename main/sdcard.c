@@ -3,6 +3,7 @@
 #include "bsp/storage.h"
 #include "esp_err.h"
 #include "esp_log.h"
+#include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
 
@@ -37,12 +38,12 @@ esp_err_t registerSdCard() {
         // directory does not exist, create it
         if (mkdir(SD_CARD_ROM_PATH, 0775) != 0) {
             ESP_LOGE(TAG, "Failed to create directory %s", SD_CARD_ROM_PATH);
-            return false;
+            return ESP_FAIL;
         }
         ESP_LOGE(TAG, "PRG directory has been created: %s", SD_CARD_ROM_PATH);
     } else if (!S_ISDIR(st.st_mode)) {
         ESP_LOGE(TAG, "%s is not a directory", SD_CARD_ROM_PATH);
-        return false;
+        return ESP_FAIL;
     } else {
         ESP_LOGI(TAG, "Found NES ROM directory: %s", SD_CARD_ROM_PATH);
     }
@@ -55,7 +56,7 @@ char* osd_getromdata() {
 
     // Open the file
     printf("Reading rom from %s\n", selectedRomFilename);
-    FILE* rom      = fopen(selectedRomFilename, "r");
+    FILE* rom      = fopen(selectedRomFilename, "rb");
     long  fileSize = -1;
     if (!rom) {
         printf("Could not read %s\n", selectedRomFilename);
@@ -63,17 +64,34 @@ char* osd_getromdata() {
     }
 
     // First figure out how large the file is
-    fseek(rom, 0L, SEEK_END);
-    fileSize = ftell(rom);
+    if (fseek(rom, 0L, SEEK_END) == 0) {
+        fileSize = ftell(rom);
+    }
     rewind(rom);
+    // An iNES file has at least its 16 byte header
+    if (fileSize < 16) {
+        ESP_LOGE(TAG, "%s is too small or unreadable (%ld bytes)", selectedRomFilename, fileSize);
+        fclose(rom);
+        return NULL;
+    }
 
     // Allocate RAM for the ROM data
     romdata = (char*)malloc(fileSize);
+    if (romdata == NULL) {
+        ESP_LOGE(TAG, "No memory for a ROM of %ld bytes", fileSize);
+        fclose(rom);
+        return NULL;
+    }
 
     // Copy the file contents into EEPROM memory
     // Since the P4 has much more memory, we are not going to bother and just read to RAM
-    fread(romdata, 1, fileSize, rom);
+    size_t bytesRead = fread(romdata, 1, fileSize, rom);
     fclose(rom);
+    if (bytesRead != (size_t)fileSize) {
+        ESP_LOGE(TAG, "Read %zu of %ld bytes from %s", bytesRead, fileSize, selectedRomFilename);
+        free(romdata);
+        return NULL;
+    }
     ESP_LOGI(TAG, "Initialized. ROM@%p size: %ld kb", romdata, fileSize / 1024);
 
     return (char*)romdata;

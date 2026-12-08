@@ -54,5 +54,5 @@ void led_clear_all() {
 
 void show_led_colors(void) {
     uint8_t* const led_buffer = get_led_buffer();
-    ESP_ERROR_CHECK(bsp_led_write(led_buffer, sizeof(led_buffer)));
+    ESP_ERROR_CHECK(bsp_led_write(led_buffer, sizeof(uint8_t) * NUMBER_OF_LEDS * 3));
 }

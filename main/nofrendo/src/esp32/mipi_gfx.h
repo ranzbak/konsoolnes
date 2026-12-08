@@ -49,6 +49,7 @@ extern "C"
                    const int       height);
 
     void mipi_cls(void);
+    void mipi_present(void);
 
     void mipi_blit_centered(const uint16_t* data, const int pic_w, const int pic_h);
 

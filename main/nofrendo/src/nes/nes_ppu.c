@@ -988,7 +988,8 @@ void ppu_scanline(bitmap_t* bmp, int scanline, bool draw_flag) {
     } else if (241 == scanline) {
         ppu.stat            |= PPU_STATF_VBLANK;
         ppu.vram_accessible  = true;
-    } else if (261 == scanline) {
+    } else if (NES_TOTAL_SCANLINES - 1 == scanline) {
+        /* pre-render line: 261 on NTSC, 311 on PAL */
         ppu.stat         &= ~PPU_STATF_VBLANK;
         ppu.strikeflag    = false;
         ppu.strike_cycle  = (uint32_t)-1;

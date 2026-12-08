@@ -46,6 +46,10 @@
 extern int nes_refresh_rate;
 #define NES_REFRESH_RATE nes_refresh_rate
 
+/* NTSC: 262 scanlines of 113.67 CPU cycles. PAL: 312 of 106.56, and a slower CPU */
+extern int nes_total_scanlines;
+#define NES_TOTAL_SCANLINES nes_total_scanlines
+
 #define MAX_MEM_HANDLERS 32
 
 enum
