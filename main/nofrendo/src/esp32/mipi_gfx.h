@@ -50,6 +50,8 @@ extern "C"
 
     void mipi_cls(void);
 
+    void mipi_blit_centered(const uint16_t* data, const int pic_w, const int pic_h);
+
     void                                mipi_init();
     extern bool                         mipi_initialized;
     extern uint16_t*                    mipi_fb;

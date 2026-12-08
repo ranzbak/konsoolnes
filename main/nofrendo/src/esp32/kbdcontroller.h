@@ -3,6 +3,7 @@
 #include <stdbool.h>
 int  kbdReadInput();
 void kbdControllerInit();
+void kbdLoadSettings(void);
 bool getShowMenu();
 void setShowMenu(bool val);
 int  incVolume();

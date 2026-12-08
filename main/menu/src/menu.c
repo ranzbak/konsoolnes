@@ -71,9 +71,7 @@ static uint16_t* fb_y_pos[240];
 #define NO_ROM_SELECTED 9999
 
 static void send_frame(uint16_t* fb_in) {
-    // TODO: Add the PPA scaler + render code here
-    mipi_blit(
-        fb_in, MENU_FB_W, MENU_FB_H, 0, 0, 320, 240);
+    mipi_blit_centered(fb_in, MENU_FB_W, MENU_FB_H);
 }
 
 static void initRenderBuffers(void) {

@@ -2,3 +2,5 @@ dependencies:
   idf:
     version: ">=6.0.2"
   badgeteam/badge-bsp: "=2.0.3"
+  espressif/usb_host_hid: "^1.2.1"
+  badgeteam/hid-host: "^0.3.2"

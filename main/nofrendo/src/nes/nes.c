@@ -32,6 +32,7 @@
 #include "nes_mmc.h"
 #include "nes_ppu.h"
 #include "nes_rom.h"
+#include "settings.h"
 #include <gui.h>
 #include <log.h>
 #include <nes6502.h>
@@ -510,7 +511,8 @@ int nes_insertcart(const char* filename, nes_t* machine) {
         goto _fail;
 
     /* Run PAL ROMs at 50 Hz with the PAL CPU clock, the rest at 60 Hz */
-    nes_setregion(machine->rominfo->flags & ROM_FLAG_PAL);
+    /* unless the region was switched for this ROM in the menu */
+    nes_setregion(settings_get_region(filename, machine->rominfo->flags & ROM_FLAG_PAL));
 
     /* map cart's SRAM to CPU $6000-$7FFF */
     if (machine->rominfo->sram) {

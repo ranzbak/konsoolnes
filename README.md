@@ -99,8 +99,11 @@ nes_roms
 | Volume keys | Volume |
 | F6 (purple diamond) | In-game menu |
 
+A USB gamepad on the USB-C port works next to the keyboard. Its home button
+opens the in-game menu.
+
 In the in-game menu, up and down change the volume, left and right change
-the brightness, A switches between NTSC (60 Hz) and PAL (50 Hz), and Start
+the brightness (the app saves both), A switches between NTSC (60 Hz) and PAL (50 Hz), and Start
 restarts the emulator.
 
 ### NTSC and PAL
@@ -109,7 +112,7 @@ The emulator reads the region from the ROM header: the NES 2.0 timing field,
 or the PAL bit of an iNES header. A ROM without either is PAL when its file
 name contains `(E)`, `(Europe)` or `(PAL)`, and NTSC otherwise. A PAL ROM in
 NTSC mode plays too fast and too high. If the music sounds wrong, switch the
-region in the in-game menu.
+region in the in-game menu. The app remembers the choice for that ROM.
 
 ## Building
 

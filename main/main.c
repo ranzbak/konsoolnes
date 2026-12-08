@@ -7,6 +7,8 @@
 #include "esp_lcd_types.h"
 #include "esp_log.h"
 #include "hal/lcd_types.h"
+#include "gamepad.h"
+#include "kbdcontroller.h"
 #include "led.h"
 #include "menu/src/menu.h"
 #include "nvs_flash.h"
@@ -46,6 +48,9 @@ int app_main(void) {
     }
     ESP_ERROR_CHECK(res);
 
+    // Volume and brightness from the last run
+    kbdLoadSettings();
+
     // Initialize the Board Support Package
     // The BSP also installs the GPIO interrupt service and sets up the audio codec and I2S
     const bsp_configuration_t bsp_configuration = {
@@ -67,6 +72,9 @@ int app_main(void) {
     ESP_ERROR_CHECK(res); // Check that the display parameters have been initialized
 
     ESP_ERROR_CHECK(bsp_input_get_queue(&input_event_queue));
+
+    // USB gamepads and keyboards on the USB-C port
+    gamepad_start();
 
     // Register SD card
     ASSERT_ESP_OK(registerSdCard(), "Unable to register SD Card");

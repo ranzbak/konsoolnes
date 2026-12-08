@@ -92,6 +92,25 @@ void mipi_blit(const uint16_t* data,
     esp_lcd_panel_draw_bitmap(display_lcd_panel, 0, 0, display_h_res, display_v_res, mipi_fb);
 }
 
+// Blit a whole picture (the boot menu) at twice its size, centred on the panel
+void mipi_blit_centered(const uint16_t* data, const int pic_w, const int pic_h) {
+    ppa_srm_oper_config_t config = active_config;
+    config.in.buffer             = data;
+    config.in.pic_w              = pic_w;
+    config.in.pic_h              = pic_h;
+    config.in.block_w            = pic_w;
+    config.in.block_h            = pic_h;
+    config.in.block_offset_x     = 0;
+    config.in.block_offset_y     = 0;
+    config.scale_x               = 2.0;
+    config.scale_y               = 2.0;
+    // Rotated by 270 degrees: the picture's width runs along the panel's height
+    config.out.block_offset_x = (display_h_res - pic_h * 2) / 2;
+    config.out.block_offset_y = (display_v_res - pic_w * 2) / 2;
+    ESP_ERROR_CHECK(ppa_do_scale_rotate_mirror(ppa_srm_handle, &config));
+    esp_lcd_panel_draw_bitmap(display_lcd_panel, 0, 0, display_h_res, display_v_res, mipi_fb);
+}
+
 /**
  * Renders a frame to the display.
  *

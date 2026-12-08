@@ -316,9 +316,8 @@ uint16_t renderInGameMenu(int x, int y, uint16_t x1, uint16_t y1, bool xStr, boo
             retval = 31 << 11;
         break;
     case BRIGHTNESS:
-        if (scale[yy][xx]) {
-            // return xx < getBright() * 2 ? 0xFFFF : 0xDDDD;
-            // setBrightness(getBright());
+        if (getScaleChar(getBright(), 100)[yy][xx]) {
+            retval = 0xFFFF;
         }
         break;
     case VOL_METER:

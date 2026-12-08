@@ -28,6 +28,7 @@
 #include "esp_log.h"
 #include "esp_system.h"
 #include "kbdcontroller.h"
+#include "settings.h"
 #include <event.h>
 #include <gui.h>
 #include <nofrendo.h>
@@ -305,8 +306,10 @@ static void func_event_palette_set_shady(int code) {
 static void func_event_joypad1_a(int code) {
     if (getShowMenu()) {
         // A in the menu switches between NTSC (60 Hz) and PAL (50 Hz)
-        if (INP_STATE_MAKE == code)
+        if (INP_STATE_MAKE == code) {
             nes_setregion(!nes_ispal());
+            settings_set_region(nes_getcontextptr()->rominfo->filename, nes_ispal());
+        }
     } else {
         input_event(&kb_input, code, INP_PAD_A);
     }
