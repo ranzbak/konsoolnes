@@ -22,8 +22,8 @@ else()
 	message(FATAL_ERROR "Unknown target device ${DEVICE}")
 endif()
 
-# Switch to PAL mode
-add_compile_definitions(PAL CONFIG_SOUND_ENABLED)
+# NTSC (60 Hz), the region of most ROMs. Build with PAL for 50 Hz.
+add_compile_definitions(CONFIG_SOUND_ENABLED)
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)

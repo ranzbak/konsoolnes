@@ -48,7 +48,7 @@ static ppa_srm_oper_config_t active_config;
 bool                         mipi_initialized     = false;
 size_t                       display_h_res        = 0;
 size_t                       display_v_res        = 0;
-lcd_color_rgb_pixel_format_t display_color_format = LCD_COLOR_FMT_RGB565;
+bsp_display_color_format_t   display_color_format = BSP_DISPLAY_COLOR_FORMAT_16_565RGB;
 
 // Input event queue
 
@@ -205,6 +205,7 @@ static esp_err_t mipi_init_ppa(const size_t bf_h, const size_t bf_v) {
 
     ppa_srm_config.oper_type             = PPA_OPERATION_SRM;
     ppa_srm_config.max_pending_trans_num = 1;
+    ppa_srm_config.data_burst_length     = PPA_DATA_BURST_LENGTH_128;
 
     // Use the configuration above to initialize the PPA srm client
     res = ppa_register_client(&ppa_srm_config, &ppa_srm_handle);
@@ -228,7 +229,7 @@ void mipi_init() {
     // Not implemented yet in BSP
     bsp_display_get_panel_io(&display_lcd_panel_io);
 
-    res = bsp_display_get_parameters(&display_h_res, &display_v_res, &display_color_format);
+    res = bsp_display_get_parameters(&display_h_res, &display_v_res, &display_color_format, NULL);
     ESP_ERROR_CHECK(res); // Check that the display parameters have been initialized
 
     size_t buffer_size = display_h_res * display_v_res * sizeof(uint16_t);

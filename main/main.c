@@ -22,7 +22,7 @@ static char* const TAG = "main";
 static esp_lcd_panel_handle_t       display_lcd_panel = NULL;
 static size_t                       display_h_res     = 0;
 static size_t                       display_v_res     = 0;
-static lcd_color_rgb_pixel_format_t display_color_format;
+static bsp_display_color_format_t   display_color_format;
 static QueueHandle_t                input_event_queue = NULL;
 
 #define ASSERT_ESP_OK(returnCode, message)                          \
@@ -38,9 +38,6 @@ void esp_wake_deep_sleep() {
 }
 
 int app_main(void) {
-    // Start the GPIO interrupt service
-    gpio_install_isr_service(0);
-
     // Initialize the Non Volatile Storage service
     esp_err_t res = nvs_flash_init();
     if (res == ESP_ERR_NVS_NO_FREE_PAGES || res == ESP_ERR_NVS_NEW_VERSION_FOUND) {
@@ -50,7 +47,15 @@ int app_main(void) {
     ESP_ERROR_CHECK(res);
 
     // Initialize the Board Support Package
-    ESP_ERROR_CHECK(bsp_device_initialize());
+    // The BSP also installs the GPIO interrupt service and sets up the audio codec and I2S
+    const bsp_configuration_t bsp_configuration = {
+        .display =
+            {
+                .requested_color_format = BSP_DISPLAY_COLOR_FORMAT_16_565RGB,
+                .num_fbs                = 1,
+            },
+    };
+    ESP_ERROR_CHECK(bsp_device_initialize(&bsp_configuration));
     ESP_ERROR_CHECK(led_init());
 
     // Fetch the handle for using the screen, this works even when
@@ -58,7 +63,7 @@ int app_main(void) {
     ESP_ERROR_CHECK(res); // Check that the display handle has been initialized
     // bsp_display_get_panel_io(&display_lcd_panel_io); // Do not check result of panel IO handle: not all types of
     //                                                  // display expose a panel IO handle
-    res = bsp_display_get_parameters(&display_h_res, &display_v_res, &display_color_format);
+    res = bsp_display_get_parameters(&display_h_res, &display_v_res, &display_color_format, NULL);
     ESP_ERROR_CHECK(res); // Check that the display parameters have been initialized
 
     ESP_ERROR_CHECK(bsp_input_get_queue(&input_event_queue));

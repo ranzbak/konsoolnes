@@ -42,12 +42,9 @@
 #define NES_VISIBLE_WIDTH 250
 #define NES_SCREEN_HEIGHT 240
 
-/* NTSC = 60Hz, PAL = 50Hz */
-#ifdef PAL
-#define NES_REFRESH_RATE 50
-#else /* !PAL */
-#define NES_REFRESH_RATE 60
-#endif /* !PAL */
+/* NTSC = 60Hz, PAL = 50Hz: set per ROM, see nes_setregion() */
+extern int nes_refresh_rate;
+#define NES_REFRESH_RATE nes_refresh_rate
 
 #define MAX_MEM_HANDLERS 32
 
@@ -115,6 +112,10 @@ extern void nes_reset(int reset_type);
 
 extern void nes_poweroff(void);
 extern void nes_togglepause(void);
+
+/* Switch between NTSC (60 Hz) and PAL (50 Hz) timing and sound */
+extern void nes_setregion(bool pal);
+extern bool nes_ispal(void);
 
 #endif /* _NES_H_ */
 

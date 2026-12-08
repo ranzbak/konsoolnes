@@ -14,6 +14,7 @@
 // limitations under the License.
 
 #include "kbdcontroller.h"
+#include "bsp/audio.h"
 #include "bsp/input.h"
 #include "esp_log.h"
 // #include "freertos/FreeRTOS.h"
@@ -241,6 +242,18 @@ int kbdReadInput() {
                 // Toggle show menu when the Purple diamond key is pressed (F6)
                 showMenu = !showMenu;
             }
+            break;
+        }
+        case INPUT_EVENT_TYPE_NAVIGATION: {
+            // The volume keys on the side of the badge
+            if (event.args_navigation.state) {
+                if (event.args_navigation.key == BSP_INPUT_NAVIGATION_KEY_VOLUME_UP) {
+                    bsp_audio_set_volume(incVolume());
+                } else if (event.args_navigation.key == BSP_INPUT_NAVIGATION_KEY_VOLUME_DOWN) {
+                    bsp_audio_set_volume(decVolume());
+                }
+            }
+            break;
         }
         default:
             break;

@@ -33,25 +33,25 @@
 /* Got these out of ZSoft's document */
 typedef struct pcxheader_s
 {
-   uint8_t  Manufacturer     __PACKED__;
-   uint8_t  Version          __PACKED__;
-   uint8_t  Encoding         __PACKED__;
-   uint8_t  BitsPerPixel     __PACKED__;
-   uint16_t Xmin             __PACKED__;
-   uint16_t Ymin             __PACKED__;
-   uint16_t Xmax             __PACKED__;
-   uint16_t Ymax             __PACKED__;
-   uint16_t HDpi             __PACKED__;
-   uint16_t VDpi             __PACKED__;
-   uint8_t  Colormap[48]     __PACKED__;
-   uint8_t  Reserved         __PACKED__;
-   uint8_t  NPlanes          __PACKED__;
-   uint16_t BytesPerLine     __PACKED__;
-   uint16_t PaletteInfo      __PACKED__;
-   uint16_t HscreenSize      __PACKED__;
-   uint16_t VscreenSize      __PACKED__;
-   uint8_t  Filler[54]       __PACKED__;
-} pcxheader_t;
+   uint8_t  Manufacturer;
+   uint8_t  Version;
+   uint8_t  Encoding;
+   uint8_t  BitsPerPixel;
+   uint16_t Xmin;
+   uint16_t Ymin;
+   uint16_t Xmax;
+   uint16_t Ymax;
+   uint16_t HDpi;
+   uint16_t VDpi;
+   uint8_t  Colormap[48];
+   uint8_t  Reserved;
+   uint8_t  NPlanes;
+   uint16_t BytesPerLine;
+   uint16_t PaletteInfo;
+   uint16_t HscreenSize;
+   uint16_t VscreenSize;
+   uint8_t  Filler[54];
+} __PACKED__ pcxheader_t;
 
 extern int pcx_write(char *filename, bitmap_t *bmp, rgb_t *pal);
 

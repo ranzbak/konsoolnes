@@ -356,6 +356,18 @@ static int rom_getheader(unsigned char** rom, rominfo_t* rominfo) {
         rom_adddirty(rominfo->filename);
     }
 
+    /* PAL or NTSC: NES 2.0 byte 12, else iNES byte 9 bit 0, else the
+       region in the file name, as in "Game (E).nes" or "Game (Europe).nes" */
+    if (0x08 == (head.mapper_hinybble & 0x0C)) {
+        if (1 == (head.reserved[4] & 0x03))
+            rominfo->flags |= ROM_FLAG_PAL;
+    } else if (head.reserved[1] & 0x01) {
+        rominfo->flags |= ROM_FLAG_PAL;
+    } else if (strstr(rominfo->filename, "(E)") || strstr(rominfo->filename, "(Europe)") ||
+               strstr(rominfo->filename, "(PAL)")) {
+        rominfo->flags |= ROM_FLAG_PAL;
+    }
+
     /* TODO: this is an ugly hack, but necessary, I guess */
     /* Check for VS unisystem mapper */
     if (99 == rominfo->mapper_number)

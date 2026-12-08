@@ -5,6 +5,7 @@
 #include <pretty_effect.h>
 #include <stdbool.h>
 #include <stdint.h>
+#include <string.h>
 
 #define BRIGHTNESS  '0'
 #define A_BUTTON    '1'
@@ -199,10 +200,12 @@ bool (*getScaleChar(uint16_t scale, uint16_t max))[9] {
     return scale_steps[index];
 }
 
+static char regionText[] = "Region NTSC 1;";
+
 char* menuText[10] = {
     "Brightness 46 0;",
     "Volume     82 9;",
-    " ;",
+    regionText,
     "Reset };",
     " ;",
     "Badge.Team;",
@@ -220,6 +223,8 @@ void renderInGameMenuFrame(bitmap_t* fb, uint16_t x1, uint16_t y1) {
     static uint32_t  pixel  = 0;
 
     uint16_t** fb_line = (uint16_t**)fb->line;
+
+    memcpy(regionText + 7, nes_ispal() ? "PAL " : "NTSC", 4);
 
     for (y = 0; y < height; y++) {
         fb_ptr = (uint8_t*)fb_line[y];

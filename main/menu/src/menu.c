@@ -59,8 +59,8 @@ static uint16_t* fb_y_pos[240];
 #define LEDC_LS_CH3_CHANNEL LEDC_CHANNEL_3
 
 // TODO: Use the backlight brightness from the menu instead of just 100
-#define LCD_BKG_ON()       bsp_set_backlight_brightness(100) // Backlight ON
-#define LCD_BKG_OFF()      bsp_set_backlight_brightness(0)   // Backlight OFF
+#define LCD_BKG_ON()       bsp_display_set_backlight_brightness(100) // Backlight ON
+#define LCD_BKG_OFF()      bsp_display_set_backlight_brightness(0)   // Backlight OFF
 // To speed up transfers, every SPI transfer sends a bunch of rows. This define specifies how many. More means more
 // memory use, but less overhead for setting up / finishing transfers. Make sure 240 is dividable by this.
 #define FRAMEBUFFER_HEIGHT 4

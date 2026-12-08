@@ -53,13 +53,29 @@
 // #define  NES_MASTER_CLOCK     21477272.727272727272
 #define NES_MASTER_CLOCK    (236250000 / 11)
 #define NES_SCANLINE_CYCLES (1364.0 / NES_CLOCK_DIVIDER)
-#define NES_FIQ_PERIOD      (NES_MASTER_CLOCK / NES_CLOCK_DIVIDER / 60)
+#define NES_FIQ_PERIOD      (NES_MASTER_CLOCK / NES_CLOCK_DIVIDER / NES_REFRESH_RATE)
 
 #define NES_RAMSIZE 0x800
 
 #define NES_SKIP_LIMIT (NES_REFRESH_RATE / 5) /* 12 or 10, depending on PAL/NTSC */
 
 static nes_t nes;
+
+int         nes_refresh_rate = 60;
+static bool nes_pal          = false;
+
+void nes_setregion(bool pal) {
+    nes_pal          = pal;
+    nes_refresh_rate = pal ? 50 : 60;
+    apu_setregion(pal ? APU_BASEFREQ_PAL : APU_BASEFREQ, nes_refresh_rate);
+    gui_setrefresh(nes_refresh_rate);
+    osd_settimerfreq(nes_refresh_rate);
+    log_printf("Region: %s, %d Hz\n", pal ? "PAL" : "NTSC", nes_refresh_rate);
+}
+
+bool nes_ispal(void) {
+    return nes_pal;
+}
 
 /* find out if a file is ours */
 int nes_isourfile(const char* filename) {
@@ -492,6 +508,9 @@ int nes_insertcart(const char* filename, nes_t* machine) {
     machine->rominfo = rom_load(filename);
     if (NULL == machine->rominfo)
         goto _fail;
+
+    /* Run PAL ROMs at 50 Hz with the PAL CPU clock, the rest at 60 Hz */
+    nes_setregion(machine->rominfo->flags & ROM_FLAG_PAL);
 
     /* map cart's SRAM to CPU $6000-$7FFF */
     if (machine->rominfo->sram) {

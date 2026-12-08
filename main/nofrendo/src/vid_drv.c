@@ -49,24 +49,31 @@ static viddriver_t* driver = NULL;
                 {                         \
                     transfer;             \
                 }                         \
+            __attribute__((fallthrough)); \
             case 7: {                     \
                 transfer;                 \
             }                             \
+            __attribute__((fallthrough)); \
             case 6: {                     \
                 transfer;                 \
             }                             \
+            __attribute__((fallthrough)); \
             case 5: {                     \
                 transfer;                 \
             }                             \
+            __attribute__((fallthrough)); \
             case 4: {                     \
                 transfer;                 \
             }                             \
+            __attribute__((fallthrough)); \
             case 3: {                     \
                 transfer;                 \
             }                             \
+            __attribute__((fallthrough)); \
             case 2: {                     \
                 transfer;                 \
             }                             \
+            __attribute__((fallthrough)); \
             case 1: {                     \
                 transfer;                 \
             }                             \

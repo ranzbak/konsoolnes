@@ -31,6 +31,7 @@
 #include <nes6502.h>
 #include <nes_rom.h>
 #include <noftypes.h>
+#include <stdlib.h>
 #include <string.h>
 
 #define MMC_8KROM  (mmc.cart->rom_banks * 2)

@@ -87,6 +87,50 @@ nes_roms
 └── tetris.nes
 ```
 
+## Playing
+
+| Key | Action |
+| --- | ------ |
+| Arrow keys | D-pad |
+| Shift or Ctrl | A |
+| Z | B |
+| F1 (red cross) | Select |
+| F2 (orange triangle) | Start |
+| Volume keys | Volume |
+| F6 (purple diamond) | In-game menu |
+
+In the in-game menu, up and down change the volume, left and right change
+the brightness, A switches between NTSC (60 Hz) and PAL (50 Hz), and Start
+restarts the emulator.
+
+### NTSC and PAL
+
+The emulator reads the region from the ROM header: the NES 2.0 timing field,
+or the PAL bit of an iNES header. A ROM without either is PAL when its file
+name contains `(E)`, `(Europe)` or `(PAL)`, and NTSC otherwise. A PAL ROM in
+NTSC mode plays too fast and too high. If the music sounds wrong, switch the
+region in the in-game menu.
+
+## Building
+
+The app needs ESP-IDF v6.0.2 and badge-bsp 2.0.3.
+
+```
+make prepare    # install ESP-IDF v6.0.2 in this folder (or use .IDF_PATH)
+make build
+```
+
+## Installing
+
+The Tanmatsu and the Konsool take apps over badgelink, not over their serial
+port. Start the launcher, then:
+
+```
+make badgelink  # once: get the badgelink tool
+make install    # upload the app
+make run        # start it
+```
+
 ## BSP License
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so.

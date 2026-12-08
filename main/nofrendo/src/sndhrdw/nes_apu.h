@@ -58,6 +58,7 @@
 #define  APU_NOISE_93   93
 
 #define  APU_BASEFREQ   1789772.7272727272727272
+#define  APU_BASEFREQ_PAL 1662607.0
 
 
 /* channel structures */
@@ -244,6 +245,8 @@ extern void apu_destroy(apu_t **apu);
 
 extern void apu_process(void *buffer, int num_samples);
 extern void apu_reset(void);
+/* Change the CPU clock and frame rate (NTSC or PAL) without a reset */
+extern void apu_setregion(double base_freq, int refresh_rate);
 
 extern void apu_setext(apu_t *apu, apuext_t *ext);
 extern void apu_setfilter(int filter_type);

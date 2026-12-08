@@ -303,7 +303,13 @@ static void func_event_palette_set_shady(int code) {
 }
 
 static void func_event_joypad1_a(int code) {
-    input_event(&kb_input, code, INP_PAD_A);
+    if (getShowMenu()) {
+        // A in the menu switches between NTSC (60 Hz) and PAL (50 Hz)
+        if (INP_STATE_MAKE == code)
+            nes_setregion(!nes_ispal());
+    } else {
+        input_event(&kb_input, code, INP_PAD_A);
+    }
 }
 
 static void func_event_joypad1_b(int code) {
